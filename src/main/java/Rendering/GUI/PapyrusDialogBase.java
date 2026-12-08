@@ -1,6 +1,7 @@
 package Rendering.GUI;
 
 import Game.GlobalSettings;
+import Game.Map.MaMWorld;
 import Rendering.IRenderableGameObject;
 import Rendering.ISScalableGUI;
 import Toolbox.FileHelpers;
@@ -31,17 +32,16 @@ public class PapyrusDialogBase extends JPanel implements ComponentListener, ISSc
                           lowerLeftImage, lowerImage, lowerRightImage,
                           textureImage;
 
-    MaMCCFileReader ccFile;
+    protected MaMCCFileReader ccFile;
+    protected MaMWorld world;
 
     private int thinBorderWidth = 8;
     private int longBorderWidth = 32;
     private Rectangle unscaledBounds;
 
-    protected Font messageFont;
-    protected Font boldFont;
-
-    public PapyrusDialogBase(MaMCCFileReader ccFile) {
-        this.ccFile = ccFile;
+    public PapyrusDialogBase(MaMWorld world) {
+        this.world = world;
+        this.ccFile = world.getCcFile();
         scale = GlobalSettings.INSTANCE.getRenderingScale();
 
 
@@ -74,10 +74,34 @@ public class PapyrusDialogBase extends JPanel implements ComponentListener, ISSc
             textureImage = papyrus.getRegion(new Rectangle(18, 17, 32, 32));
         }
 
-        messageFont = this.getFont();
-        boldFont = new Font(messageFont.getFontName(), Font.BOLD, messageFont.getSize()+2);
 
+    }
 
+    //------------------------------------------------------------------------------------------------------------------
+    // GUI
+    //------------------------------------------------------------------------------------------------------------------
+    protected JButton makeButton(String text) {
+        JButton btn = new JButton(text);
+        btn.setFont(GlobalSettings.INSTANCE.getMessageFont());
+        btn.setFocusPainted(false);
+        //exitButton.setContentAreaFilled(false);
+        btn.setBackground(new Color(185, 116, 86));
+        return btn;
+    }
+
+    protected JLabel makeLabel(String text, Alignment hAlign) {
+        return makeLabel(text, hAlign, FontEffect.NORMAL);
+    }
+
+    protected JLabel makeLabel(String text, Alignment hAlign, FontEffect font) {
+        MaMLabel lbl = new MaMLabel(text, hAlign, font);
+        return lbl;
+    }
+
+    protected JPanel makePanel(LayoutManager layout) {
+        JPanel pnl = new JPanel(layout);
+        pnl.setBackground(new Color(0,0,0,0));
+        return pnl;
     }
 
     //------------------------------------------------------------------------------------------------------------------
@@ -109,6 +133,10 @@ public class PapyrusDialogBase extends JPanel implements ComponentListener, ISSc
 
     public int getScaledLongBorderWidth() {
         return (int)(longBorderWidth * scale);
+    }
+
+    public MaMWorld getWorld() {
+        return world;
     }
 
     //------------------------------------------------------------------------------------------------------------------

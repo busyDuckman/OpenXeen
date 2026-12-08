@@ -1,7 +1,7 @@
 package Rendering.GUI;
 
+import Game.Map.MaMWorld;
 import Toolbox.Tag;
-import mamFiles.MaMCCFileReader;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.*;
@@ -36,8 +36,8 @@ public class PapyrusMessageBox extends PapyrusDialogBase {
     //------------------------------------------------------------------------------------------------------------------
     // Constructor
     //------------------------------------------------------------------------------------------------------------------
-    public PapyrusMessageBox(MaMCCFileReader ccFile, String heading, String message, List<Tag<Object, DialogeResult>> buttons) {
-        super(ccFile);
+    public PapyrusMessageBox(MaMWorld world, String heading, String message, List<Tag<Object, DialogeResult>> buttons) {
+        super(world);
         this.heading = heading;
         this.message = message;
         this.buttons = buttons;
@@ -56,7 +56,7 @@ public class PapyrusMessageBox extends PapyrusDialogBase {
         this.setLayout(new MigLayout("fillx, filly", colConstraints, rowConstraints));
 
         this.setFocusable(false);
-        JButton exitButton = new JButton("Ok");
+        JButton exitButton = makeButton("Ok");
         exitButton.addActionListener(new ActionListener()
         {
             public void actionPerformed(ActionEvent e)
@@ -65,19 +65,13 @@ public class PapyrusMessageBox extends PapyrusDialogBase {
             }
         });
 
-        //exitButton.setBorderPainted(false);
-        exitButton.setFocusPainted(false);
-        //exitButton.setContentAreaFilled(false);
-        exitButton.setBackground(new Color(185, 116, 86));
         this.add(exitButton, "cell 0 2, center");
         exitButton.setFocusable(false);
 
-        lblTitle = new JLabel(heading);
-        lblTitle.setFont(boldFont);
+        lblTitle = makeLabel(asHtml(heading), Alignment.CENTER, FontEffect.HEADING);
         this.add(lblTitle, "cell 0 0, center");
 
-        lblText = new JLabel(asHtml(message));
-        lblText.setFont(messageFont);
+        lblText = makeLabel(asHtml(message), Alignment.CENTER);
         this.add(lblText, "cell 0 1, center");
 
         this.addComponentListener(this);
@@ -93,10 +87,10 @@ public class PapyrusMessageBox extends PapyrusDialogBase {
     //------------------------------------------------------------------------------------------------------------------
     // Factory methods
     //------------------------------------------------------------------------------------------------------------------
-    public static PapyrusMessageBox fromModalOKMessage(MaMCCFileReader ccFile, String title, String message) {
+    public static PapyrusMessageBox fromModalOKMessage(MaMWorld world, String title, String message) {
         List<Tag<Object, DialogeResult>> btnList = new ArrayList<>();
         btnList.add(new Tag<Object, DialogeResult>("OK", DialogeResult.OK));
-        PapyrusMessageBox msgBox = new PapyrusMessageBox(ccFile, title, message, btnList);
+        PapyrusMessageBox msgBox = new PapyrusMessageBox(world, title, message, btnList);
         msgBox.setFocusable(true);
         msgBox.setUnscaledBounds(new Rectangle(50, 25, 128, 64));
 

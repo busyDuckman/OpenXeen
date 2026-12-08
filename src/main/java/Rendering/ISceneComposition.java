@@ -1,7 +1,7 @@
 package Rendering;
 
 import Toolbox.MaMGameException;
-import javafx.util.Pair;
+import Toolbox.Pair;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

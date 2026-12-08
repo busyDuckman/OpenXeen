@@ -312,11 +312,8 @@ public class IoTccFileReader extends MaMCCFileReader
         {
             return null;
         }
-        Path path = Paths.get(filePath);
-        String name = path.getFileName().toString();
-
-        //create cc file reader.
-        IoTccFileReader ccFile = new IoTccFileReader(name);
+        //create cc file reader (full path, so it opens the file in the game dir, not the working dir).
+        IoTccFileReader ccFile = new IoTccFileReader(filePath);
 
         ccFile.parseTocAndLoadFiles();
 

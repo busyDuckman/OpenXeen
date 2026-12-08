@@ -1,6 +1,5 @@
 package Toolbox;
 
-import javafx.beans.binding.StringBinding;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;

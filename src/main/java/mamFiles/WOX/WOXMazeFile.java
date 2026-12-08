@@ -288,11 +288,11 @@ public class WOXMazeFile extends MaMMazeFile
         do {
             BinaryHelpers.readBYTEs(bisMapData, record, 4, 0);
             int x = record[0];
-            int y = record[1];
+            int y = 15-record[1];
             int lutPos = record[2];
             if(lutPos < objectLut.length) {
                 int thingNum = objectLut[lutPos];
-                Direction dir = dirLut[record[3]];
+                Direction dir = dirLut[record[3] & 3];
                 MaMThing thing = world.getOutdoorEnvironmentSet(0).getObject(thingNum);
                 world.addThing(thing, x, y, dir, this, null);
             }
@@ -303,23 +303,23 @@ public class WOXMazeFile extends MaMMazeFile
 
 
         //load monsters
+        do {
+            BinaryHelpers.readBYTEs(bisMapData, record, 4, 0);
+            int x = record[0];
+            int y = 15-record[1];
+            int lutPos = record[2];
+            if(lutPos < monsterLut.length) {
+                int monsterNum = monsterLut[lutPos];
+                //crashed the file load
+                // Direction dir = dirLut[record[3]];
 
-//        do {
-//            BinaryHelpers.readBYTEs(bisMapData, record, 4, 0);
-//            int x = record[0];
-//            int y = record[1];
-//            int lutPos = record[2];
-//            if(lutPos < objectLut.length) {
-//                int thingNum = objectLut[lutPos];
-//                Direction dir = dirLut[record[3]];
-//
-//                MaMMonster mon = world.getCcFile().getMonsterFactory().createMonster(world, 10);
-//                world.addMonster(mon, x, y);
-//            }
-//            else if (lutPos != 255) {
-//                throw new CCFileFormatException("error in maze.mon");
-//            }
-//        } while(!isSentinalRecord(record));
+                MaMMonster mon = world.getCcFile().getMonsterFactory().createMonster(world, this, monsterNum);
+                world.addMonster(mon, x, y);
+            }
+            else if (lutPos != 255) {
+                throw new CCFileFormatException("error in maze.mon");
+            }
+        } while(!isSentinalRecord(record));
 
         //load wall objects
         do {
@@ -327,8 +327,8 @@ public class WOXMazeFile extends MaMMazeFile
             int x = record[0];
             int y = record[1];
             int lutPos = record[2];
-            if(lutPos < objectLut.length) {
-                int thingNum = objectLut[lutPos];
+            if(lutPos < decalLut.length) {
+                int thingNum = decalLut[lutPos];
                 int d = record[3];
                 if(d < dirLut.length) {
                     Direction dir = dirLut[d];

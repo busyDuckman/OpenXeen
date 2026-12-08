@@ -182,6 +182,21 @@ public interface IRenderableGameObject
     }
 
     /**
+     * Handy tool to manipulate image alpha values.
+     */
+    default IRenderableGameObject applyImageTransform(Function<BufferedImage, BufferedImage> transform)
+    {
+        BufferedImage[] sourceImages = getRenderedFrames();
+        BufferedImage[] destImages= new BufferedImage[sourceImages.length];
+        for (int i = 0; i < destImages.length; i++) {
+            destImages[i] = transform.apply(sourceImages[i]);
+        }
+        String name = (this instanceof MAMFile) ? ((MAMFile)this).getName() : "via transform-" + transform.toString();
+        String key = MAMFile.generateUniqueKey(name);
+        return new MaMSprite(name, key, destImages);
+    }
+
+    /**
      * Flip about vertical axis.
      */
     default IRenderableGameObject mirror()
@@ -276,6 +291,11 @@ public interface IRenderableGameObject
         String key = MAMFile.generateUniqueKey(name);
         return new MaMSprite(name, key, newFrames);
     }
+
+    /**
+     * Causes memory to be explicitly freed (or marked for GC).
+     */
+    void flush();
 }
 
 /**
@@ -301,6 +321,11 @@ final class RelativeLocationWrapper implements IRelativeToLocationSprite
     public AnimationSettings getAnimationSettings() {
         return rgo.getAnimationSettings();
     }
+
+    @Override
+    public void flush() {
+        rgo.flush();
+    }
 }
 
 /**
@@ -322,5 +347,10 @@ final class ImageWrapper implements IRenderableGameObject
     @Override
     public final AnimationSettings getAnimationSettings() {
         return null;
+    }
+
+    @Override
+    public void flush() {
+        image.flush();
     }
 }

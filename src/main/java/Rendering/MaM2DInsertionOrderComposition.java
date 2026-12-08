@@ -1,6 +1,6 @@
 package Rendering;
 
-import javafx.util.Pair;
+import Toolbox.Pair;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -15,7 +15,6 @@ import java.util.function.IntPredicate;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import static com.sun.org.apache.xalan.internal.lib.ExsltStrings.split;
 
 /**
  * Created by duckman on 10/05/2016.
@@ -126,6 +125,18 @@ public class MaMSprite extends MAMFile implements Rendering.IMaMSprite, IHasProp
         pallet = null;
         renderedFrames = frames;
         transparentIndex = 0;
+    }
+
+    @Override
+    public void flush() {
+        if(this.renderedFrames != null) {
+            for (int i=0; i<this.renderedFrames.length; i++) {
+                renderedFrames[i].flush();
+                renderedFrames[i] = null;
+            }
+        }
+        this.animationSettings = null;
+        this.frames = null;
     }
 
     public MaMSprite appendSprite(String newName, MaMSprite another) throws CCFileFormatException {
