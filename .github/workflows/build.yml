@@ -1,0 +1,52 @@
+# Compiles OpenXeen on Linux and Windows with the Maven wrapper, as `just build` does.
+name: Build
+
+on:
+  push:
+    branches: [master, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            # sh, so it runs even if mvnw lost its executable bit (committed from Windows).
+            mvnw: sh ./mvnw
+          - os: windows-latest
+            mvnw: ./mvnw.cmd
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Compile and package
+        run: ${{ matrix.mvnw }} -B -DskipTests package
+
+      - name: Check setup.sh syntax
+        if: runner.os == 'Linux'
+        run: bash -n scripts/setup.sh
+
+      - name: Check setup.ps1 syntax
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/scripts/setup.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { $errors | ForEach-Object { Write-Error $_.ToString() }; exit 1 }

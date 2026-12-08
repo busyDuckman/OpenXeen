@@ -4,7 +4,7 @@ import Game.GlobalSettings;
 import Game.IMaMGame;
 import Game.Monsters.MaMMonster;
 import Rendering.*;
-import javafx.util.Pair;
+import Toolbox.Pair;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

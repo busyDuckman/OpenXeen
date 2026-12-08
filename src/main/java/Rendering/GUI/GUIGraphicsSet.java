@@ -4,6 +4,9 @@ import mamFiles.CCFileFormatException;
 import mamFiles.MaMCCFileReader;
 import mamFiles.MaMSprite;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * Created by duckman on 31/05/17.
  *
@@ -13,6 +16,7 @@ public class GUIGraphicsSet
 {
 
     protected MaMCCFileReader ccFile;
+    private final Set<String> failedFiles = new HashSet<>();
 
     protected MaMSprite btnBankDeposit;
     protected MaMSprite btnBankWithdraw;
@@ -49,55 +53,77 @@ public class GUIGraphicsSet
     public GUIGraphicsSet(MaMCCFileReader ccFile) throws CCFileFormatException {
         this.ccFile = ccFile;
 
-        btnBankDeposit = ccFile.getSprite("BANK.ICN").subSetOfFrames("bankDeposit", 0, 2);
-        btnBankWithdraw = ccFile.getSprite("BANK.ICN").subSetOfFrames("bankDeposit", 2, 2);
+        btnBankDeposit = frames("BANK.ICN", "bankDeposit", 0, 2);
+        btnBankWithdraw = frames("BANK.ICN", "bankDeposit", 2, 2);
 
-        btnCloseDialog = ccFile.getSprite("ESC.ICN").subSetOfFrames("btnCloseDialog", 0, 2);
-        btnYes = ccFile.getSprite("CONFIRM.ICN").subSetOfFrames("btnYes", 0, 2);
-        btnNo = ccFile.getSprite("CONFIRM.ICN").subSetOfFrames("btnNo", 2, 2);
+        btnCloseDialog = frames("ESC.ICN", "btnCloseDialog", 0, 2);
+        btnYes = frames("CONFIRM.ICN", "btnYes", 0, 2);
+        btnNo = frames("CONFIRM.ICN", "btnNo", 2, 2);
 
-        btnShootAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnShootAction", 0, 2);
-        btnCastAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnCastAction", 2, 2);
-        btnRestAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnRestAction", 4, 2);
-        btnBashAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnBashAction", 6, 2);
-        btnDismssAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnDismssAction", 8, 2);
-        btnQuestsAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnQuestsAction", 10, 2);
-        btnViewMapAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnViewMapAction", 12, 2);
-        btnViewTimeAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnViewTimeAction", 14, 2);
-        btnViewPartyAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnViewPartyAction", 16, 2);
-        btnMrWizardAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnMrWizardAction", 18, 2);
-        btnTurnLeftAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnTurnLeftAction", 20, 2);
-        btnMoveForwardAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnMoveForwardAction", 22, 2);
-        btnTurnRightAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnTurnRightAction", 24, 2);
-        btnMoveLeftAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnMoveLeftAction", 26, 2);
-        btnMoveBackAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnMoveBackAction", 28, 2);
-        btnMoveRightAction = ccFile.getSprite("MAIN.ICN").subSetOfFrames("btnMoveRightAction", 30, 2);
+        btnShootAction = frames("MAIN.ICN", "btnShootAction", 0, 2);
+        btnCastAction = frames("MAIN.ICN", "btnCastAction", 2, 2);
+        btnRestAction = frames("MAIN.ICN", "btnRestAction", 4, 2);
+        btnBashAction = frames("MAIN.ICN", "btnBashAction", 6, 2);
+        btnDismssAction = frames("MAIN.ICN", "btnDismssAction", 8, 2);
+        btnQuestsAction = frames("MAIN.ICN", "btnQuestsAction", 10, 2);
+        btnViewMapAction = frames("MAIN.ICN", "btnViewMapAction", 12, 2);
+        btnViewTimeAction = frames("MAIN.ICN", "btnViewTimeAction", 14, 2);
+        btnViewPartyAction = frames("MAIN.ICN", "btnViewPartyAction", 16, 2);
+        btnMrWizardAction = frames("MAIN.ICN", "btnMrWizardAction", 18, 2);
+        btnTurnLeftAction = frames("MAIN.ICN", "btnTurnLeftAction", 20, 2);
+        btnMoveForwardAction = frames("MAIN.ICN", "btnMoveForwardAction", 22, 2);
+        btnTurnRightAction = frames("MAIN.ICN", "btnTurnRightAction", 24, 2);
+        btnMoveLeftAction = frames("MAIN.ICN", "btnMoveLeftAction", 26, 2);
+        btnMoveBackAction = frames("MAIN.ICN", "btnMoveBackAction", 28, 2);
+        btnMoveRightAction = frames("MAIN.ICN", "btnMoveRightAction", 30, 2);
 
         int i = 0;
-        icnStatStr             = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatInt             = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatChr             = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatEnd             = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatSpeed           = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatAcy             = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatLuck            = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatAge             = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatLvL             = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatAC              = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatHP              = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatSP              = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatRes             = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatSkills          = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatAwards          = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatXP              = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatGold            = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatGems            = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatFood            = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        icnStatCondition       = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        btnPlayerDlgItem       = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        btnPlayerDlgQuick      = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        btnPlayerExchange      = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
-        btnPlayerDlgExit       = ccFile.getSprite("VIEW.ICN").subSetOfFrames("PLR_DLG_"+i, i*2, 2); i++;
+        icnStatStr             = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatInt             = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatChr             = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatEnd             = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatSpeed           = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatAcy             = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatLuck            = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatAge             = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatLvL             = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatAC              = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatHP              = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatSP              = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatRes             = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatSkills          = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatAwards          = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatXP              = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatGold            = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatGems            = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatFood            = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        icnStatCondition       = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        btnPlayerDlgItem       = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        btnPlayerDlgQuick      = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        btnPlayerExchange      = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+        btnPlayerDlgExit       = frames("VIEW.ICN", "PLR_DLG_"+i, i*2, 2); i++;
+    }
+
+    /**
+     * Frames from one of the GUI sprite files, or null if it can't be loaded (e.g. MM3, whose data
+     * does not have the Xeen GUI sprites). Buttons with a null sprite fall back to text.
+     * A file that fails is logged once and not tried again.
+     */
+    protected MaMSprite frames(String fileName, String newName, int start, int length) {
+        if (failedFiles.contains(fileName)) {
+            return null;
+        }
+        try {
+            MaMSprite sprite = ccFile.getSprite(fileName);
+            if (sprite == null) {
+                throw new CCFileFormatException("sprite not found");
+            }
+            return sprite.subSetOfFrames(newName, start, length);
+        } catch (CCFileFormatException | RuntimeException e) {
+            failedFiles.add(fileName);
+            System.err.println("GUI sprites: skipping " + fileName + " (" + e.getMessage() + ")");
+            return null;
+        }
     }
 
 

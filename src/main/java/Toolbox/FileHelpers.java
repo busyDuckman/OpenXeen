@@ -1,7 +1,6 @@
 package Toolbox;
 
 import org.apache.commons.io.IOUtils;
-import sun.nio.ch.IOUtil;
 
 import java.io.*;
 import java.net.URL;

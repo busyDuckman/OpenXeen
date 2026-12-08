@@ -375,7 +375,7 @@ public class MaMGame implements IMaMGame
                                         try {
                                             if((M == null) || (M.getSprite() == null))
                                             {
-                                                System.out.print("nope");
+                                                //System.out.print("nope");
                                             }
                                             else {
                                                 RenderablePos spPos = RenderPosHelper.getGlobalHelper().getOutdoorPos(vsPos,

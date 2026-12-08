@@ -8,7 +8,6 @@ import mamFiles.IHasProxy;
 import mamFiles.MAMFile;
 import mamFiles.MaMSprite;
 import mamFiles.WOX.WOXSpriteFile;
-import sun.misc.GC;
 
 import java.awt.*;
 import java.awt.geom.AffineTransform;

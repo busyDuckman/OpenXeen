@@ -1,3 +1,12 @@
+mam_files/*
+!mam_files/.gitkeep
+
+# local setup (just setup): settings, and tools downloaded into the repo
+openxeen.env
+.jdk/
+.maven/
+.m2/
+
 # maven
 target/
 pom.xml.tag
