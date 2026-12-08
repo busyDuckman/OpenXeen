@@ -2,7 +2,7 @@ package Rendering;
 
 import Game.Monsters.MaMMonster;
 import Toolbox.MaMGameException;
-import javafx.util.Pair;
+import Toolbox.Pair;
 import mamFiles.CCFileFormatException;
 import mamFiles.MaMSprite;
 import mamFiles.MaMSurface;

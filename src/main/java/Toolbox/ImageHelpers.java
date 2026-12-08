@@ -1,7 +1,5 @@
 package Toolbox;
 
-import com.sun.imageio.plugins.gif.GIFImageReader;
-import com.sun.imageio.plugins.gif.GIFImageReaderSpi;
 
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
@@ -224,7 +222,7 @@ public class ImageHelpers
         ArrayList<BufferedImage> frames = new ArrayList<>();
         BufferedImage master = new BufferedImage(128, 128, BufferedImage.TYPE_INT_ARGB);
 
-        ImageReader ir = new GIFImageReader(new GIFImageReaderSpi());
+        ImageReader ir = ImageIO.getImageReadersByFormatName("gif").next();
         ir.setInput(ImageIO.createImageInputStream(gif));
         for (int i = 0; i < ir.getNumImages(true); i++) {
             frames.add(new BufferedImage(128, 128, BufferedImage.TYPE_INT_ARGB));

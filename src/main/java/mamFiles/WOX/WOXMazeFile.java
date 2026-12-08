@@ -292,7 +292,7 @@ public class WOXMazeFile extends MaMMazeFile
             int lutPos = record[2];
             if(lutPos < objectLut.length) {
                 int thingNum = objectLut[lutPos];
-                Direction dir = dirLut[record[3]];
+                Direction dir = dirLut[record[3] & 3];
                 MaMThing thing = world.getOutdoorEnvironmentSet(0).getObject(thingNum);
                 world.addThing(thing, x, y, dir, this, null);
             }
@@ -310,7 +310,7 @@ public class WOXMazeFile extends MaMMazeFile
             int lutPos = record[2];
             if(lutPos < monsterLut.length) {
                 int monsterNum = monsterLut[lutPos];
-                Direction dir = dirLut[record[3]];
+                // record[3] is not a facing for monsters (values > 3 occur), so it is ignored.
 
                 MaMMonster mon = world.getCcFile().getMonsterFactory().createMonster(world, this, monsterNum);
                 world.addMonster(mon, x, y);

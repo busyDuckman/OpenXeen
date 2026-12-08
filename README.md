@@ -6,7 +6,14 @@
 OpenXeen is a mod for Might and Magic IV & V - World of Xeen (WOX), programmed by duckman (Dr Warren Creemers).
 It is a game engine rewrite in java designed to make MaM gaming more available.
   
-__News:__ Back from 6 months hiatus on this project.
+__Status:__ This project is mothballed and no longer under active development.
+For a complete, playable Xeen engine see [ScummVM](https://github.com/scummvm/scummvm/tree/master/engines/xeen).
+
+Building and running:
+  - Requires a JDK (17 or newer) and Maven on the PATH; [just](https://github.com/casey/just) is optional.
+  - Copy the original game files (XEEN.CC, DARK.CC, MM3.CC, ...) into `mam_files/` (they are git-ignored).
+  - `just build`, `just test`, `just mm4` (or `mm3` / `mm5`); `just usage` lists the engine's options.
+  - Without just: `mvn package` then `mvn exec:java "-Dexec.args=-mm4 -dir mam_files"`.
 
 Resources:
   - Wiki: [here](https://github.com/busyDuckman/OpenXeen/wiki)
